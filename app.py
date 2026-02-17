@@ -203,8 +203,11 @@ def scan_bill():
         print(f"SCAN ERROR: {e}")
         return jsonify({'error': str(e)}), 500
 
+# --- IMPORTANT: Move this OUTSIDE the 'if' block ---
+# This ensures tables are created even when Gunicorn starts the app
+with app.app_context():
+    db.create_all()
+
 if __name__ == '__main__':
-    with app.app_context():
-        db.create_all()
-    # DEBUG MUST BE FALSE IN PRODUCTION
-    app.run(debug=False)
+    # This block only runs when YOU run 'python app.py' locally
+    app.run(debug=True)
