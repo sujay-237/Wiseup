@@ -1,0 +1,9 @@
+flask
+flask-sqlalchemy
+flask-login
+flask-migrate
+google-generativeai
+python-dotenv
+werkzeug
+pillow
+gunicorn
